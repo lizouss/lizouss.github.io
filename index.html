@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Zou Li 李邹</title>
+  <meta name="description" content="Zou Li (李邹), Ph.D. student at NUDT working on LLM robustness, mixture-of-experts and multi-agent simulation." />
+  <meta name="theme-color" content="#f6f7fb" />
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+
+  <!-- 字体与图标使用国内镜像（fonts.loli.net 镜像 Google Fonts；staticfile 镜像 cdnjs），大陆访问更快 -->
+  <link rel="preconnect" href="https://fonts.loli.net" />
+  <link rel="preconnect" href="https://gstatic.loli.net" crossorigin />
+  <link href="https://fonts.loli.net/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;1,8..60,400&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Caveat:wght@500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.staticfile.net/font-awesome/6.5.2/css/all.min.css" />
+  <link rel="stylesheet" href="https://cdn.staticfile.net/academicons/1.9.4/css/academicons.min.css" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- 3D 嵌入空间点云（固定在背景） -->
+  <canvas id="latent" aria-hidden="true"></canvas>
+
+  <header class="nav" id="nav">
+    <a class="nav-name" href="#home" id="navName"></a>
+    <nav class="nav-links" id="navLinks" aria-label="Sections"><span class="nav-bar" aria-hidden="true"></span></nav>
+    <button class="nav-toggle" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button>
+  </header>
+
+  <main>
+    <!-- 首屏 -->
+    <section id="home" class="hero wrap">
+      <div class="hero-text">
+        <h1 class="name"><span id="name"></span> <span class="name-alt" id="nameAlt"></span></h1>
+        <p class="role" id="role"></p>
+        <p class="tagline" id="tagline"></p>
+        <p class="now" id="now"><span class="pulse" aria-hidden="true"></span><span class="now-text"></span></p>
+        <div class="actions" id="heroActions"></div>
+      </div>
+      <figure class="hero-figure">
+        <div class="figure-space" id="figureSpace"></div>
+        <figcaption><b>Fig. 1.</b> My research interests as an embedding space. Move the cursor to rotate it; scroll and it reshapes.</figcaption>
+      </figure>
+    </section>
+
+    <!-- 关于 + 终端 + 新闻 -->
+    <section id="about" class="section wrap" data-nav="About">
+      <div class="about">
+        <div class="about-main">
+          <h2>About</h2>
+          <div class="bio" id="bio"></div>
+          <h3 class="sub">Research interests</h3>
+          <ul class="interests" id="interests"></ul>
+        </div>
+        <aside class="about-side">
+          <div class="term" id="term">
+            <div class="term-bar">
+              <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+              <span class="term-title" id="termTitle"></span>
+            </div>
+            <div class="term-body" id="termBody" data-lenis-prevent></div>
+          </div>
+          <div class="term-chips" id="termChips" aria-label="Try a command"></div>
+        </aside>
+      </div>
+      <div class="news-block" id="newsBlock">
+        <h3 class="sub">News</h3>
+        <ol class="news" id="news"></ol>
+        <button class="text-btn" id="newsMore"></button>
+      </div>
+    </section>
+
+    <section id="publications" class="section wrap" data-nav="Publications">
+      <div class="sec-head">
+        <h2>Publications</h2>
+        <div class="filters" id="filters" role="tablist"></div>
+      </div>
+      <div class="pubs" id="pubs"></div>
+      <p class="note">* Equal contribution</p>
+    </section>
+
+    <section id="projects" class="section wrap" data-nav="Projects">
+      <div class="sec-head"><h2>Projects</h2></div>
+      <div class="projects" id="projects-list"></div>
+    </section>
+
+    <section id="experience" class="section wrap" data-nav="Experience">
+      <div class="exp-grid">
+        <div>
+          <h2>Experience</h2>
+          <ol class="timeline" id="timeline"></ol>
+        </div>
+        <div id="honorsCol">
+          <h2>Honors</h2>
+          <ul class="awards" id="awards"></ul>
+          <h3 class="sub" id="serviceHead">Service</h3>
+          <ul class="service" id="service"></ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="section wrap contact" data-nav="Contact">
+      <div class="contact-grid">
+        <div class="contact-main">
+          <h2 id="contactTitle"></h2>
+          <p class="contact-text" id="contactText"></p>
+          <div class="contact-row">
+            <a class="mail" id="mailLink"></a>
+            <button class="btn" id="copyMail"><i class="fa-regular fa-copy"></i> Copy address</button>
+          </div>
+          <div class="icon-row" id="contactLinks"></div>
+        </div>
+        <figure class="globe-figure" id="globeFigure">
+          <div class="globe-space" id="globeSpace"></div>
+          <figcaption><b>Fig. 2.</b> Places I have been. Swipe the photos or click a dot on the map.</figcaption>
+          <div class="places" id="places">
+            <div class="places-track" id="placesTrack"></div>
+            <div class="places-nav">
+              <button type="button" class="btn round" id="placePrev" aria-label="Previous place"><i class="fa-solid fa-arrow-left"></i></button>
+              <span class="places-count" id="placeCount" aria-live="polite"></span>
+              <button type="button" class="btn round" id="placeNext" aria-label="Next place"><i class="fa-solid fa-arrow-right"></i></button>
+            </div>
+          </div>
+        </figure>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer wrap" id="footer"></footer>
+  <div class="pins" id="pins"></div>
+  <!-- 旅行照片放大查看 -->
+  <div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-labelledby="lbTitle">
+    <div class="lb-backdrop" data-close></div>
+    <div class="lb-panel">
+      <div class="lb-media" id="lbMedia">
+        <div class="lb-blur" id="lbBlur" aria-hidden="true"></div>
+        <img id="lbImg" alt="" />
+        <button type="button" class="lb-arrow prev" id="lbPhotoPrev" aria-label="Previous photo"><i class="fa-solid fa-chevron-left"></i></button>
+        <button type="button" class="lb-arrow next" id="lbPhotoNext" aria-label="Next photo"><i class="fa-solid fa-chevron-right"></i></button>
+        <div class="lb-dots" id="lbDots"></div>
+      </div>
+      <div class="lb-text">
+        <button type="button" class="lb-close" data-close aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+        <p class="lb-meta" id="lbMeta"></p>
+        <h3 class="lb-title"><span id="lbTitle"></span> <span class="lb-zh" id="lbZh"></span></h3>
+        <p class="lb-cap" id="lbCap"></p>
+        <p class="lb-capzh" id="lbCapZh"></p>
+        <div class="lb-story" id="lbStory"></div>
+        <div class="lb-nav">
+          <button type="button" class="text-btn" id="lbPrev"></button>
+          <span id="lbCount"></span>
+          <button type="button" class="text-btn" id="lbNext"></button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- 论文配图放大 -->
+  <div class="figzoom" id="figzoom" hidden role="dialog" aria-modal="true" aria-labelledby="figCap">
+    <div class="figzoom-backdrop" data-close></div>
+    <figure class="figzoom-panel">
+      <button type="button" class="lb-close" data-close aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+      <div class="figzoom-img"><img id="figImg" alt="" /></div>
+      <figcaption id="figCap"></figcaption>
+    </figure>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="data.js"></script>
+  <script src="https://registry.npmmirror.com/lenis/1.1.13/files/dist/lenis.min.js"></script>
+  <script src="js/china.js"></script>
+  <script src="js/latent.js"></script>
+  <script src="js/terminal.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
